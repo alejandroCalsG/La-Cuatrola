@@ -1,0 +1,163 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/GameBoardController.gd" id="1_board"]
+[ext_resource type="Script" path="res://scripts/ui/HUDController.gd" id="2_hud"]
+[ext_resource type="Script" path="res://scripts/ui/BettingPanelController.gd" id="3_bet"]
+
+[node name="GameBoard" type="Node2D"]
+script = ExtResource("1_board")
+
+[node name="Background" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.10, 0.38, 0.12, 1.0)
+
+[node name="TrickArea" type="Node2D" parent="."]
+position = Vector2(640, 360)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
+[node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource("2_hud")
+
+[node name="ScorePanel" type="Panel" parent="HUD"]
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_right = 300.0
+offset_bottom = 60.0
+position = Vector2(16, 16)
+
+[node name="TeamAScore" type="Label" parent="HUD/ScorePanel"]
+offset_left = 10.0
+offset_top = 8.0
+offset_right = 140.0
+offset_bottom = 50.0
+text = "Tú: 0"
+theme_override_font_sizes/font_size = 22
+
+[node name="TeamBScore" type="Label" parent="HUD/ScorePanel"]
+offset_left = 155.0
+offset_top = 8.0
+offset_right = 290.0
+offset_bottom = 50.0
+text = "Rival: 0"
+theme_override_font_sizes/font_size = 22
+
+[node name="TrumpPanel" type="Panel" parent="HUD"]
+position = Vector2(1040, 10)
+offset_right = 225.0
+offset_bottom = 80.0
+
+[node name="TrumpLabel" type="Label" parent="HUD/TrumpPanel"]
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 145.0
+offset_bottom = 40.0
+text = "Triunfo: Oros"
+theme_override_font_sizes/font_size = 15
+
+[node name="TrumpSuitIcon" type="TextureRect" parent="HUD/TrumpPanel"]
+offset_left = 8.0
+offset_top = 40.0
+offset_right = 215.0
+offset_bottom = 75.0
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BetLabel" type="Label" parent="HUD"]
+position = Vector2(540, 16)
+offset_right = 200.0
+offset_bottom = 40.0
+text = ""
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+visible = false
+
+[node name="TricksLabel" type="Label" parent="HUD"]
+position = Vector2(430, 660)
+offset_right = 420.0
+offset_bottom = 40.0
+text = "Bazas  Tú: 0  |  Rival: 0"
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="HandResultPanel" type="Panel" parent="HUD"]
+position = Vector2(440, 280)
+offset_right = 400.0
+offset_bottom = 180.0
+visible = false
+
+[node name="ResultLabel" type="Label" parent="HUD/HandResultPanel"]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 380.0
+offset_bottom = 100.0
+text = ""
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ContinueBtn" type="Button" parent="HUD/HandResultPanel"]
+offset_left = 120.0
+offset_top = 110.0
+offset_right = 280.0
+offset_bottom = 155.0
+text = "Continuar →"
+theme_override_font_sizes/font_size = 18
+
+[node name="SingBtn" type="Button" parent="HUD"]
+position = Vector2(540, 560)
+offset_right = 200.0
+offset_bottom = 50.0
+text = "¡Cantar 40!"
+theme_override_font_sizes/font_size = 20
+visible = false
+
+[node name="BettingPanel" type="Control" parent="HUD"]
+script = ExtResource("3_bet")
+anchor_right = 1.0
+anchor_bottom = 1.0
+visible = false
+
+[node name="Background" type="Panel" parent="HUD/BettingPanel"]
+position = Vector2(340, 230)
+offset_right = 600.0
+offset_bottom = 280.0
+
+[node name="TitleLabel" type="Label" parent="HUD/BettingPanel/Background"]
+offset_left = 20.0
+offset_top = 15.0
+offset_right = 580.0
+offset_bottom = 55.0
+text = "¿Qué apuesta realizas?"
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+
+[node name="BtnPaso" type="Button" parent="HUD/BettingPanel/Background"]
+position = Vector2(20, 65)
+offset_right = 130.0
+offset_bottom = 130.0
+text = "Paso"
+theme_override_font_sizes/font_size = 18
+
+[node name="BtnSolo" type="Button" parent="HUD/BettingPanel/Background"]
+position = Vector2(165, 65)
+offset_right = 130.0
+offset_bottom = 130.0
+text = "Solo\n(+2 pts)"
+theme_override_font_sizes/font_size = 18
+
+[node name="BtnCuatrola" type="Button" parent="HUD/BettingPanel/Background"]
+position = Vector2(310, 65)
+offset_right = 130.0
+offset_bottom = 130.0
+text = "Cuatrola\n(4 bazas)"
+theme_override_font_sizes/font_size = 18
+
+[node name="BtnQuintola" type="Button" parent="HUD/BettingPanel/Background"]
+position = Vector2(455, 65)
+offset_right = 130.0
+offset_bottom = 130.0
+text = "Quintola\n(5 bazas)"
+theme_override_font_sizes/font_size = 18

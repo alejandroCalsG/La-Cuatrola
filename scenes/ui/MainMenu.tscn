@@ -1,0 +1,98 @@
+[gd_scene format=3 uid="uid://bcxjbmuukck4u"]
+
+[ext_resource type="Script" uid="uid://contv8yoxnh8t" path="res://scripts/ui/MainMenuController.gd" id="1_vjtqc"]
+
+[node name="MainMenu" type="Control" unique_id=1474682077]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_vjtqc")
+
+[node name="Background" type="ColorRect" parent="." unique_id=823967629]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.06, 0.06, 0.14, 1)
+
+[node name="CenterContainer" type="VBoxContainer" parent="." unique_id=1503731331]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -320.0
+offset_right = 200.0
+offset_bottom = 320.0
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="CenterContainer" unique_id=827295465]
+modulate = Color(0.96, 0.82, 0.25, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 56
+text = "La Cuatrola"
+horizontal_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="CenterContainer" unique_id=1217234031]
+modulate = Color(0.75, 0.75, 0.75, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Juego de cartas español"
+horizontal_alignment = 1
+
+[node name="Separator" type="HSeparator" parent="CenterContainer" unique_id=62540657]
+layout_mode = 2
+
+[node name="Btn21" type="Button" parent="CenterContainer" unique_id=2071409271]
+custom_minimum_size = Vector2(400, 58)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "🃏  Nueva Partida — hasta 21 puntos"
+
+[node name="Btn16" type="Button" parent="CenterContainer" unique_id=1893108130]
+custom_minimum_size = Vector2(400, 52)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Nueva Partida — hasta 16 puntos"
+
+[node name="Btn11" type="Button" parent="CenterContainer" unique_id=1826202981]
+custom_minimum_size = Vector2(400, 52)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Nueva Partida — hasta 11 puntos"
+
+[node name="BtnRanking" type="Button" parent="CenterContainer" unique_id=2010181208]
+custom_minimum_size = Vector2(400, 52)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "🏆  Ranking Online"
+
+[node name="BtnSettings" type="Button" parent="CenterContainer"]
+custom_minimum_size = Vector2(400, 52)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "⚙  Ajustes y Reglas"
+
+[node name="BtnExit" type="Button" parent="CenterContainer" unique_id=2024354279]
+modulate = Color(0.8, 0.4, 0.4, 1)
+custom_minimum_size = Vector2(400, 52)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Salir"
+
+[node name="VersionLabel" type="Label" parent="." unique_id=231153126]
+modulate = Color(0.5, 0.5, 0.5, 1)
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -160.0
+offset_top = -30.0
+offset_right = -10.0
+offset_bottom = -6.0
+theme_override_font_sizes/font_size = 13
+text = "v1.0 — Godot 4.6"
+horizontal_alignment = 2

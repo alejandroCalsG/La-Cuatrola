@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/CardVisualController.gd" id="1_card"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(80, 118)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2"]
+size = Vector2(88, 126)
+
+[node name="CardVisual" type="Node2D"]
+script = ExtResource("1_card")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+
+[node name="BackSprite2D" type="Sprite2D" parent="."]
+visible = false
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("RectangleShape2D_1")
+
+[node name="Highlight" type="Sprite2D" parent="."]
+modulate = Color(1.0, 0.92, 0.2, 0.0)
+visible = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
